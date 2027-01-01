@@ -35,9 +35,7 @@ describe("FakeTerminal", () => {
       dispatchEvent: vi.fn(),
     }));
 
-    render(
-      <FakeTerminal lines={[{ segments: [{ text: "Ready", tone: "success" }] }]} />
-    );
+    render(<FakeTerminal lines={[{ segments: [{ text: "Ready", tone: "success" }] }]} />);
 
     expect(screen.getByRole("region", { name: "Terminal output" })).toHaveStyle({
       opacity: "1",

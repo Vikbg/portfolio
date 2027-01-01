@@ -2,10 +2,8 @@
 
 import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { TerminalLine, TerminalTone } from "@/data/projects";
-
-gsap.registerPlugin(ScrollTrigger);
+import { registerMotion } from "@/lib/motion";
 
 type FakeTerminalProps = { lines: TerminalLine[] };
 
@@ -24,30 +22,44 @@ const FakeTerminal: React.FC<FakeTerminalProps> = ({ lines }) => {
   useEffect(() => {
     if (!terminalRef.current) return;
 
+    registerMotion();
+
     const terminal = terminalRef.current;
     const media = gsap.matchMedia();
 
     media.add("(prefers-reduced-motion: reduce)", () => {
-      gsap.set(terminal, { opacity: 1, y: 0, filter: "blur(0px)" });
+      terminal.classList.add("is-revealed");
+      gsap.set(terminal, { opacity: 1, y: 0 });
     });
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
         terminal,
-        { opacity: 0, y: 20, filter: "blur(6px)" },
+        { opacity: 0, y: 20 },
         {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
-          duration: 1.2,
+          duration: 1.05,
           ease: "power3.out",
           scrollTrigger: {
             trigger: terminal,
             start: "top 80%",
+            once: true,
           },
-        },
+          onComplete: () => {
+            terminal.classList.add("is-revealed");
+            gsap.set(terminal, { clearProps: "transform" });
+          },
+        }
       );
     });
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const allow = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    if (!reduce && !allow) {
+      terminal.classList.add("is-revealed");
+      gsap.set(terminal, { opacity: 1, y: 0 });
+    }
 
     return () => media.revert();
   }, []);
@@ -55,6 +67,7 @@ const FakeTerminal: React.FC<FakeTerminalProps> = ({ lines }) => {
   return (
     <div
       ref={terminalRef}
+      data-reveal
       role="region"
       aria-label="Terminal output"
       className="w-full overflow-hidden rounded-xl p-4 font-mono text-[0.6rem] leading-relaxed backdrop-blur sm:text-sm"

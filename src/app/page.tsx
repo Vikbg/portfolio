@@ -19,9 +19,9 @@ export default function Home() {
         <About />
         <Skills />
         <Projects />
-        <hr className="mx-4 my-10 h-2 opacity-35" />
+        <hr className="section-rule mx-4 my-10 h-2 opacity-35" />
         <Services />
-        <hr className="mx-4 my-10 h-2 opacity-35" />
+        <hr className="section-rule mx-4 my-10 h-2 opacity-35" />
         <Contact />
       </main>
       <Footer />
