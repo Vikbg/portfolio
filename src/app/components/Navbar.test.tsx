@@ -45,4 +45,10 @@ describe("Navbar", () => {
 
     expect(screen.getAllByRole("link", { name: "Services" }).length).toBeGreaterThan(0);
   });
+
+  it("marks the current section in the main navigation", () => {
+    render(<Navbar />);
+
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "location");
+  });
 });

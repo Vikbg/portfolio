@@ -1,5 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { useReveal } from "./useReveal";
 
 type ServiceCardProps = {
   name: string;
@@ -22,9 +25,14 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   ctaLabel = "View service",
   external = true,
 }) => {
+  const cardRef = useRef<HTMLElement | null>(null);
+  useReveal(cardRef, { y: 26, start: "top 90%" });
+
   return (
     <article
-      className="m-4 flex max-w-fit flex-col items-center justify-center space-y-6 justify-self-center rounded-2xl border border-stone-900/50 px-4 py-8 text-white backdrop-blur-sm sm:space-y-10 sm:px-6 sm:py-10"
+      ref={cardRef}
+      data-reveal
+      className="motion-card m-4 flex max-w-fit flex-col items-center justify-center space-y-6 justify-self-center rounded-2xl border border-stone-900/50 px-4 py-8 text-white backdrop-blur-sm sm:space-y-10 sm:px-6 sm:py-10"
       role="region"
       aria-label={`Service: ${name}`}
     >
@@ -55,7 +63,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
             href={href}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
-            className="hover:bg-accent inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm backdrop-blur-sm transition-colors hover:text-(--color-card)"
+            className="motion-btn hover:bg-accent inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm backdrop-blur-sm transition-colors hover:text-(--color-card)"
             aria-label={serviceLabel}
           >
             <span>{ctaLabel}</span>

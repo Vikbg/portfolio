@@ -27,3 +27,18 @@ Object.defineProperty(window, "matchMedia", {
 
 Element.prototype.scrollIntoView = vi.fn();
 window.scrollTo = vi.fn();
+
+class MockIntersectionObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+
+Object.defineProperty(window, "IntersectionObserver", {
+  configurable: true,
+  writable: true,
+  value: MockIntersectionObserver,
+});
