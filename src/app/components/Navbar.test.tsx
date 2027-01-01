@@ -39,4 +39,10 @@ describe("Navbar", () => {
 
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
+
+  it("includes a Services link in the main navigation", () => {
+    render(<Navbar />);
+
+    expect(screen.getAllByRole("link", { name: "Services" }).length).toBeGreaterThan(0);
+  });
 });

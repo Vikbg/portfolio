@@ -9,7 +9,12 @@ describe("Services", () => {
 
     expect(screen.getByText("Starting at $10")).toBeVisible();
     expect(screen.getByText("Starting at $75")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Math & Science Tutoring" })).toBeVisible();
     expect(screen.getAllByRole("link", { name: /view service/i })).toHaveLength(2);
+    expect(screen.getByRole("link", { name: /math and science tutoring/i })).toHaveAttribute(
+      "href",
+      "#contact"
+    );
     expect(
       screen.queryByText(/automaticaly|autamatisation|usefull|custome|finnaly/i)
     ).not.toBeInTheDocument();

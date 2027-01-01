@@ -12,6 +12,8 @@ const Services = () => {
       tags: ["automation", "scripting", "productivity", "custom workflow"],
       label: "View service: Automation Scripts",
       href: "https://fiverr.com/viktor_srhk/gig/automatisation_scripts/",
+      ctaLabel: "View service",
+      external: true,
     },
     {
       title: "Landing Page",
@@ -21,6 +23,19 @@ const Services = () => {
       tags: ["landing page", "responsive", "custom design", "deployment ready"],
       label: "View service: Landing Page",
       href: "https://fiverr.com/viktor_srhk/gig/landing_page/",
+      ctaLabel: "View service",
+      external: true,
+    },
+    {
+      title: "Math & Science Tutoring",
+      description:
+        "Private tutoring in mathematics and science for high school students. Sessions focus on clear explanations, worked examples, and practice problems tailored to the student's current coursework.",
+      priceLabel: "Contact for availability",
+      tags: ["mathematics", "science", "tutoring", "high school"],
+      label: "Contact about math and science tutoring",
+      href: "#contact",
+      ctaLabel: "Get in touch",
+      external: false,
     },
   ];
 
@@ -36,8 +51,10 @@ const Services = () => {
           description={section.description}
           priceLabel={section.priceLabel}
           tags={section.tags}
-          fiverrHref={section.href}
+          href={section.href}
           serviceLabel={section.label}
+          ctaLabel={section.ctaLabel}
+          external={section.external}
         />
       ))}
     </section>

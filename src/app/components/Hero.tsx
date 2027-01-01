@@ -17,6 +17,9 @@ const Hero = () => {
         <p className="mt-2 max-w-md text-sm sm:text-base lg:text-lg">
           I am glad to have you here. Explore my projects and get in touch!
         </p>
+        <p className="mt-3 max-w-md text-sm font-light text-gray-300 sm:text-base">
+          I build web apps, AI tools, and low-level systems in TypeScript, Rust, Swift, and C/C++.
+        </p>
       </div>
 
       {/* Anchor link ensures the section is discoverable by crawlers and works without JS.

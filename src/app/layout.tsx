@@ -1,5 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import { siteMetadata } from "./metadata";
+import { personJsonLd, siteMetadata } from "./metadata";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,7 +21,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 
 const title = "Viktor - Full Stack Developer";
 const description =
-  "Portfolio showcasing full stack development projects in Node.js, Rust, C++, and web technologies.";
+  "Portfolio showcasing full stack development projects in Node.js, Rust, C++, Swift, AI, and web technologies.";
 const socialImage = {
-  url: "/logo.webp",
-  width: 1440,
-  height: 1440,
-  alt: "Portrait of Viktor",
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Viktor_SRHK portfolio preview",
 };
 
 export const siteMetadata: Metadata = {
@@ -17,7 +17,16 @@ export const siteMetadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  keywords: ["developer", "portfolio", "full stack", "Node.js", "React", "TypeScript"],
+  keywords: [
+    "developer",
+    "portfolio",
+    "full stack",
+    "Node.js",
+    "React",
+    "TypeScript",
+    "AI",
+    "Swift",
+  ],
   authors: [{ name: "Viktor" }],
   openGraph: {
     type: "website",
@@ -38,4 +47,33 @@ export const siteMetadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+export const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Viktor",
+  alternateName: "VIKTOR_SRHK",
+  url: "https://vikbg.github.io/portfolio/",
+  email: "mailto:viktorsrhk@gmail.com",
+  jobTitle: "Developer",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "FR",
+  },
+  knowsAbout: [
+    "Python",
+    "TypeScript",
+    "C#",
+    "Rust",
+    "C",
+    "C++",
+    "Swift",
+    "Artificial Intelligence",
+  ],
+  sameAs: [
+    "https://github.com/Vikbg",
+    "https://x.com/viktor_srhk",
+    "https://www.linkedin.com/in/viktor_srhk",
+  ],
 };

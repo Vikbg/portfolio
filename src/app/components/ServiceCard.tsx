@@ -6,8 +6,10 @@ type ServiceCardProps = {
   description: string;
   priceLabel: string;
   tags: string[];
-  fiverrHref: string;
+  href: string;
   serviceLabel: string;
+  ctaLabel?: string;
+  external?: boolean;
 };
 
 const ServiceCard: React.FC<ServiceCardProps> = ({
@@ -15,8 +17,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
   description,
   priceLabel,
   tags,
-  fiverrHref,
+  href,
   serviceLabel,
+  ctaLabel = "View service",
+  external = true,
 }) => {
   return (
     <article
@@ -48,14 +52,14 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         <p className="max-w-lg text-sm leading-relaxed opacity-70 sm:text-lg">{description}</p>
         <div className="mt-5 flex items-center justify-center">
           <a
-            href={fiverrHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
             className="hover:bg-accent inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm backdrop-blur-sm transition-colors hover:text-(--color-card)"
             aria-label={serviceLabel}
           >
-            <span>View service</span>
-            <FaArrowUpRightFromSquare aria-hidden="true" />
+            <span>{ctaLabel}</span>
+            {external && <FaArrowUpRightFromSquare aria-hidden="true" />}
           </a>
         </div>
       </div>

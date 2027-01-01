@@ -34,7 +34,7 @@ const Viktor = () => {
       >
         <div className="m-2 flex max-h-8 w-fit items-center justify-center space-x-2 rounded-xl border border-white/10 p-3">
           <FaGithub />
-          <span className="text-gray-500">@Vikbg</span>
+          <span className="text-gray-400">@Vikbg</span>
         </div>
       </Link>
     </div>

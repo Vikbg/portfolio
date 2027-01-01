@@ -19,6 +19,6 @@ describe("About", () => {
     render(<About />);
 
     expect(screen.getByRole("heading", { name: /about me/i })).toHaveStyle({ opacity: "1" });
-    expect(screen.getByText(/15-year-old student/i)).toHaveStyle({ opacity: "1" });
+    expect(screen.getByText(/high school student in première/i)).toHaveStyle({ opacity: "1" });
   });
 });
