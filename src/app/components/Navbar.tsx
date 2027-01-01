@@ -10,6 +10,7 @@ const Navbar = () => {
     { href: "#", label: "Home", afterWidth: "w-9.5" },
     { href: "#about", label: "About", afterWidth: "w-9.5" },
     { href: "#projects", label: "Projects", afterWidth: "w-13" },
+    { href: "#services", label: "Services", afterWidth: "w-13" },
     { href: "#contact", label: "Contact", afterWidth: "w-12.5" },
   ];
 
@@ -30,7 +31,8 @@ const Navbar = () => {
 
     e.preventDefault();
     const element = document.querySelector(id);
-    element?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   };
 
   return (

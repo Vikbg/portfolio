@@ -8,6 +8,9 @@
   --color-accent: var(--color-cyan-950);
   --color-bg: #0a0a0a;
   --color-text: #ededed;
+  --color-card: #ededed;
+  --color-primary: #164e63;
+  --color-primary-dark: #a8a29e;
 }
 
 /* ----------- GLOBALS ----------- */
@@ -29,6 +32,28 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   margin: 0;
   padding: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background: #ededed;
+  color: #0a0a0a;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid #ededed;
+  outline-offset: 3px;
 }
 
 * {

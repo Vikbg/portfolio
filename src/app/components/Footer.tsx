@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import { FaTwitter, FaGithub, FaLinkedin } from "react-icons/fa";
 
 const socialLinks = [
@@ -9,7 +9,13 @@ const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/viktor_srhk", icon: <FaLinkedin /> },
 ];
 
+const subscribeToYear = () => () => undefined;
+const getClientYear = () => new Date().getFullYear();
+const getServerYear = () => new Date().getFullYear();
+
 const Footer = () => {
+  const year = useSyncExternalStore(subscribeToYear, getClientYear, getServerYear);
+
   return (
     <footer className="from-accent/25 via-accent/15 to-bg mt-16 flex h-150 items-end bg-linear-to-t text-(--color-card) md:h-100">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-12 md:grid-cols-3">
@@ -68,7 +74,7 @@ const Footer = () => {
           </div>
           <p className="mt-4 text-xs opacity-70 md:text-sm">France</p>
           <p className="mt-2 text-[0.65rem] opacity-50 md:text-xs">
-            © {new Date().getFullYear()} VIKTOR_SRHK. All rights reserved.
+            © {year} VIKTOR_SRHK. All rights reserved.
           </p>
         </div>
       </div>

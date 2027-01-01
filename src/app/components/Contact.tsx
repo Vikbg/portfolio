@@ -92,13 +92,11 @@ const Contact = () => {
           {/* Social Icons */}
           <div className="mt-5 grid grid-rows-2 gap-3.5">
             <div className="flex justify-center">
-              <p className="text-center text-base text-stone-500 lg:text-lg">
-                <span className="text-lg text-stone-50 lg:text-2xl">
-                  Join me on social media!
-                </span>
+              <p className="text-center text-base text-stone-400 lg:text-lg">
+                <span className="text-lg text-stone-50 lg:text-2xl">Join me on social media!</span>
                 <br />
-                Let&apos;s create something together, contribute to one of my GitHub repositories, or
-                start a new project.
+                Let&apos;s create something together, contribute to one of my GitHub repositories,
+                or start a new project.
                 <br />
                 <span className="text-stone-200">Join</span>.{" "}
                 <span className="text-stone-200">Chat</span>.{" "}

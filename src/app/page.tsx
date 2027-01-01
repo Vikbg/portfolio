@@ -5,19 +5,26 @@ import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import Services from "./components/Services";
+import Skills from "./components/Skills";
 
 export default function Home() {
   return (
-    <main>
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <hr className="mx-4 my-10 h-2 opacity-35" />
-      <Services />
-      <hr className="mx-4 my-10 h-2 opacity-35" />
-      <Contact />
+      <main id="main-content">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <hr className="mx-4 my-10 h-2 opacity-35" />
+        <Services />
+        <hr className="mx-4 my-10 h-2 opacity-35" />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

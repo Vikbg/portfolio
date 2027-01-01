@@ -39,7 +39,8 @@ const About = () => {
         </h2>
 
         <p ref={textRef} className="text-md leading-relaxed font-light text-gray-300 sm:text-lg">
-          Hi, I&apos;m Viktor, a 15-year-old student and developer from France.
+          Hi, I&apos;m Viktor, a high school student in première (11th grade) and a developer from
+          France.
           <br className="mb-2" />
           I&apos;m passionate about programming, artificial intelligence, embedded systems,
           mathematics, and physics. I love understanding how things work, whether it&apos;s a neural
